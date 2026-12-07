@@ -10,8 +10,8 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 // ---------- Theme toggle (remembers choice) ----------
 const root = document.documentElement;
 $('#themeToggle')?.addEventListener('click', () => {
-  const current = root.getAttribute('data-theme') ||
-    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  // black & gold is the default; the button switches to the ivory light theme and back
+  const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
   const next = current === 'dark' ? 'light' : 'dark';
   root.setAttribute('data-theme', next);
   try { localStorage.setItem('theme', next); } catch (e) {}

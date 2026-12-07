@@ -8,7 +8,7 @@
     'body{animation:none;background:var(--bg)}' +
     '.reveal{opacity:1!important;transform:none!important}' +
     '.hero-watermark{display:none}' +
-    '.preview-note{font:500 11px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:10px;background:#0f1a2e;color:#c9a76c}',
+    '.preview-note{font:500 11px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:10px;background:#0b0b0c;color:#c8a96a}',
     { raw: true }
   );
 
