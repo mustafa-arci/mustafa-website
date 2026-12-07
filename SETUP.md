@@ -65,18 +65,20 @@ Messages people send also appear under **Forms** in Netlify.
 
 ## Using the admin panel
 
-Go to **your-site-address/admin** and click **Login with GitHub**. You'll see three sections:
+Go to **your-site-address/admin** and click **Login with GitHub**. For step-by-step help, open **your-site-address/admin/guide.html**. You'll see three sections:
 
 | Section | What you can change |
 | --- | --- |
-| **Homepage & Settings** | Your name, logo letters, contact details, social links, portrait, every homepage section, the numbers band, industries, and the footer |
-| **Companies** | All 27 companies: name, industry, status, description, cover photo, overview text, vision, facts, and products & services. Add, delete or drag to reorder. |
-| **Journal Articles** | Write new articles, edit or delete old ones, and add cover photos |
+| **Companies** | Each company is its own entry. Search, group by industry, or press **+ Company** to add one. A live preview shows the page as you type. |
+| **Journal Articles** | Each article is its own entry. Press **+ Article** to write one, with live preview. |
+| **Homepage & My Details** | Your name, contact details, social links, portrait, every homepage section, the numbers band, industries, logo and footer |
+
+Behind the scenes, each company and article is a small file in `content/companies` and `content/posts`. Every time you publish, Netlify runs `build.js` (set in `netlify.toml`) to combine them into the lists the website reads.
 
 Click **Publish**, then **Publish now**, to save. The live site updates in about a minute.
 
 **Tips**
-- **Company pages:** the address is `company.html?c=` followed by the company's "Page address", for example `company.html?c=sky-infinit`. Avoid changing a page address after the site is public, or old links will stop working.
+- **Company pages:** the address is created from the company name the first time you publish, for example `company.html?c=sky-infinit`. Renaming the company later keeps the same address, so old links keep working.
 - **Empty fields are hidden:** if a company's Overview is empty, its page says "More about … will be published soon". Products & services only appear once you add some.
 - **Photos:** upload them in the admin panel. They're stored in `images/uploads`.
 - **New industry:** if you add one under **Homepage & Settings → Industries**, it also needs adding to the industry choices in `admin/config.yml` before companies can use it.

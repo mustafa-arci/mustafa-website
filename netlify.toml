@@ -1,0 +1,10 @@
+# Netlify settings — runs build.js before each publish to assemble the company and article lists.
+[build]
+  command = "node build.js"
+  publish = "."
+
+# Always fetch the latest content (so edits from the admin show immediately)
+[[headers]]
+  for = "/content/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

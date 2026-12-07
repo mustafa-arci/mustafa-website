@@ -1,116 +1,266 @@
-# Decap CMS configuration — the admin panel at yoursite.com/admin
-# GitHub repository the admin panel saves to
+# Admin panel settings (Decap CMS). The site address, logo and "View site" link are set in admin/index.html.
 backend:
   name: github
   repo: mustafa-arci/mustafa-website
   branch: main
   commit_messages:
-    update: "Update {{collection}} “{{slug}}”"
+    create: "Add {{collection}}: {{slug}}"
+    update: "Update {{collection}}: {{slug}}"
+    delete: "Delete {{collection}}: {{slug}}"
+    uploadMedia: "Upload photo: {{path}}"
+    deleteMedia: "Delete photo: {{path}}"
 
 media_folder: images/uploads
 public_folder: /images/uploads
-locale: en
+
+# Page addresses are made automatically from the name, e.g. "Sky Infinit" -> sky-infinit
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
 
 collections:
   # ======================================================
-  # 1. HOMEPAGE & SITE SETTINGS
+  # COMPANIES — one entry per company
   # ======================================================
-  - name: website
-    label: "Homepage & Settings"
+  - name: companies
+    label: "Companies"
+    label_singular: "Company"
+    description: "Every company has its own page on your website. Click a company to edit it, or press 'New Company' to add one. Help: open /admin/guide.html"
+    folder: content/companies
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: name
+    slug: "{{slug}}"
+    summary: "{{name}}   ·   {{industry}}   ·   {{status}}"
+    sortable_fields: [order, name, industry, status]
+    view_groups:
+      - { label: "Industry", field: industry }
+      - { label: "Status", field: status }
+    view_filters:
+      - { label: "Operating", field: status, pattern: "Operating" }
+      - { label: "Launching", field: status, pattern: "Launching" }
+      - { label: "Coming soon", field: status, pattern: "Coming soon" }
+    preview_path: "company.html?c={{slug}}"
+    fields:
+      - label: "Company name"
+        name: name
+        widget: string
+        hint: "The page address is created from this name the first time you save."
+      - label: "Industry"
+        name: industry
+        widget: select
+        default: "Technology"
+        options:
+          - "Technology"
+          - "E-commerce & Retail"
+          - "Agriculture, Food & Beverages"
+          - "Media & Production"
+          - "Entertainment & Leisure"
+          - "Travel & Tourism"
+          - "Education"
+          - "Textiles & Apparel"
+          - "Energy"
+          - "Real Estate & Construction"
+          - "Logistics & Shipping"
+          - "To Be Announced"
+      - label: "Status"
+        name: status
+        widget: select
+        default: "Coming soon"
+        options: ["Operating", "Launching", "Coming soon"]
+        hint: "Operating = running now · Launching = being set up · Coming soon = planned"
+      - label: "One-line description"
+        name: tagline
+        widget: string
+        hint: "Shown under the company name, e.g. 'Online technology store'."
+      - label: "Cover photo or logo"
+        name: cover
+        widget: image
+        required: false
+        hint: "Optional. A wide photo works best. Without one, an elegant letter is shown."
+      - label: "About the company"
+        name: overview
+        widget: markdown
+        required: false
+        buttons: [bold, italic, link, heading-two, quote, bulleted-list, numbered-list]
+        editor_components: [image]
+        hint: "The main text on the page. Leave empty to show 'More details coming soon'."
+      - label: "Vision"
+        name: vision
+        widget: markdown
+        required: false
+        buttons: [bold, italic, link, bulleted-list]
+        editor_components: []
+        hint: "Optional. Where the company is heading."
+      - label: "Products & services"
+        name: offerings
+        widget: list
+        required: false
+        allow_add: true
+        summary: "{{fields.title}}"
+        label_singular: "product or service"
+        hint: "Optional. Press 'Add product or service' for each one."
+        fields:
+          - { label: "Name", name: title, widget: string }
+          - { label: "Short description", name: text, widget: text }
+      - label: "Market / region"
+        name: market
+        widget: string
+        required: false
+        hint: "Optional, e.g. 'Asia' or 'Faisalabad, Multan and Lahore'."
+      - label: "Based in"
+        name: base
+        widget: string
+        required: false
+        hint: "Optional, e.g. 'Dubai'."
+      - { label: "Founded (year)", name: founded, widget: string, required: false, hint: "Optional, e.g. 2024." }
+      - { label: "Website", name: website, widget: string, required: false, hint: "Optional. Full address, e.g. https://skyinfinit.com" }
+      - label: "Position in list"
+        name: order
+        widget: number
+        value_type: int
+        default: 500
+        hint: "Smaller numbers appear first within the industry (e.g. 10, 20, 30)."
+
+  # ======================================================
+  # JOURNAL ARTICLES — one entry per article
+  # ======================================================
+  - name: articles
+    label: "Journal Articles"
+    label_singular: "Article"
+    description: "Your blog. Press 'New Article' to write one. The newest date appears first on the website. Help: open /admin/guide.html"
+    folder: content/posts
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: "{{slug}}"
+    summary: "{{title}}   ·   {{category}}"
+    sortable_fields: [date, title, category]
+    view_groups:
+      - { label: "Category", field: category }
+    preview_path: "post.html?p={{slug}}"
+    fields:
+      - { label: "Title", name: title, widget: string }
+      - label: "Category"
+        name: category
+        widget: string
+        default: "Leadership"
+        hint: "e.g. Leadership, Entrepreneurship, Investing. Categories become filter buttons on the Journal page."
+      - label: "Date"
+        name: date
+        widget: datetime
+        time_format: false
+        date_format: "DD MMM YYYY"
+        format: "YYYY-MM-DD"
+      - label: "Short summary"
+        name: excerpt
+        widget: text
+        hint: "One or two sentences shown on the article cards."
+      - label: "Cover photo"
+        name: cover
+        widget: image
+        required: false
+        hint: "Optional."
+      - label: "Article"
+        name: body
+        widget: markdown
+        hint: "Write your article. Use the toolbar for headings, bold, quotes and lists."
+      - { label: "Reading time", name: read_time, widget: string, required: false, hint: "Optional, e.g. '5 min read'." }
+
+  # ======================================================
+  # SETTINGS — your details and homepage text
+  # ======================================================
+  - name: settings
+    label: "Homepage & My Details"
+    description: "Your name, contact details, portrait and all homepage text. Click a section to open it. Help: open /admin/guide.html"
     editor: { preview: false }
     files:
       - name: site
-        label: "Homepage & Site Settings"
+        label: "Homepage & My Details"
         file: content/site.json
         fields:
           - { label: "Your name", name: name, widget: string }
-          - { label: "Monogram (2 letters)", name: monogram, widget: string }
-          - { label: "Text under your name in the logo", name: logo_subtitle, widget: string }
-          - { label: "Top bar text", name: topbar, widget: string }
-          - { label: "Browser tab title (SEO)", name: seo_title, widget: string }
-          - { label: "Google description (SEO)", name: seo_description, widget: text }
-
           - { label: "Email", name: email, widget: string }
           - { label: "Phone", name: phone, widget: string }
-          - { label: "Office", name: office, widget: string }
+          - { label: "Office address", name: office, widget: string }
           - label: "Social media links"
             name: socials
             widget: list
+            collapsed: true
+            label_singular: "social link"
             summary: "{{fields.label}}"
+            hint: "Leave a link empty to show the name without a link."
             fields:
               - { label: "Name (e.g. LinkedIn)", name: label, widget: string }
-              - { label: "Link (https://…)", name: url, widget: string, required: false }
+              - { label: "Full link (https://…)", name: url, widget: string, required: false }
 
-          - label: "Hero (top of homepage)"
+          - label: "Top of homepage (portrait & headline)"
             name: hero
             widget: object
             collapsed: true
             fields:
-              - { label: "Small text above title", name: eyebrow, widget: string }
-              - { label: "Title", name: title, widget: string }
-              - { label: "Title — gold italic ending", name: title_highlight, widget: string, required: false }
-              - { label: "Introduction (use **bold** for bold)", name: intro, widget: text }
               - { label: "Portrait photo", name: portrait, widget: image, required: false }
-              - { label: "Main button text", name: button_primary, widget: string }
-              - { label: "Second button text", name: button_secondary, widget: string }
+              - { label: "Small gold text above headline", name: eyebrow, widget: string }
+              - { label: "Headline", name: title, widget: string }
+              - { label: "Headline — gold italic ending", name: title_highlight, widget: string, required: false }
+              - { label: "Introduction", name: intro, widget: text, hint: "Put **two stars** around words to make them bold." }
+              - { label: "Main button", name: button_primary, widget: string }
+              - { label: "Second button", name: button_secondary, widget: string }
 
-          - label: "Numbers band"
+          - label: "Numbers band (27 companies, 11 industries…)"
             name: stats
             widget: list
             collapsed: true
+            label_singular: "number"
             summary: "{{fields.prefix}}{{fields.value}}{{fields.suffix}} {{fields.label}}"
             fields:
               - { label: "Number", name: value, widget: number, value_type: int }
-              - { label: "Before number (e.g. $)", name: prefix, widget: string, required: false }
-              - { label: "After number (e.g. +, M)", name: suffix, widget: string, required: false }
               - { label: "Label", name: label, widget: string }
+              - { label: "Before the number (optional, e.g. $)", name: prefix, widget: string, required: false }
+              - { label: "After the number (optional, e.g. + or M)", name: suffix, widget: string, required: false }
 
           - label: "About section"
             name: about
             widget: object
             collapsed: true
             fields:
-              - { label: "Small heading", name: eyebrow, widget: string }
-              - { label: "Title", name: title, widget: string }
-              - { label: "Title — gold italic ending", name: title_highlight, widget: string, required: false }
-              - { label: "Text", name: body, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [] }
+              - { label: "Heading", name: title, widget: string }
+              - { label: "Heading — gold italic ending", name: title_highlight, widget: string, required: false }
+              - { label: "Text", name: body, widget: markdown, buttons: [bold, italic, link, bulleted-list], editor_components: [] }
               - { label: "Signature", name: signature, widget: string, required: false }
+              - { label: "Small gold label", name: eyebrow, widget: string }
 
-          - label: "The Group section"
+          - label: "The Group section (heading above the companies)"
             name: group
             widget: object
             collapsed: true
             fields:
-              - { label: "Small heading", name: eyebrow, widget: string }
-              - { label: "Title", name: title, widget: string }
+              - { label: "Heading", name: title, widget: string }
               - { label: "Subtitle", name: subtitle, widget: string, required: false }
-
-          - label: "Industries (order shown on the homepage)"
-            name: industries
-            widget: list
-            collapsed: true
-            summary: "{{fields.numeral}} {{fields.name}}"
-            hint: "If you add a new industry here, also add it to the industry choices in admin/config.yml (ask your developer) so companies can use it."
-            fields:
-              - { label: "Industry name", name: name, widget: string }
-              - { label: "Numeral (e.g. xii.)", name: numeral, widget: string }
+              - { label: "Small gold label", name: eyebrow, widget: string }
 
           - label: "Our Approach section"
             name: approach
             widget: object
             collapsed: true
             fields:
-              - { label: "Small heading", name: eyebrow, widget: string }
-              - { label: "Title", name: title, widget: string }
+              - { label: "Heading", name: title, widget: string }
               - label: "Points"
                 name: items
                 widget: list
+                label_singular: "point"
                 summary: "{{fields.title}}"
                 fields:
                   - { label: "Title", name: title, widget: string }
                   - { label: "Text", name: text, widget: text }
+              - { label: "Small gold label", name: eyebrow, widget: string }
 
-          - label: "Statement band (navy)"
+          - label: "Navy statement band"
             name: statement
             widget: object
             collapsed: true
@@ -124,142 +274,58 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { label: "Small heading", name: eyebrow, widget: string }
-              - { label: "Title", name: title, widget: string }
-              - { label: "Title — gold italic ending", name: title_highlight, widget: string, required: false }
+              - { label: "Heading", name: title, widget: string }
+              - { label: "Heading — gold italic ending", name: title_highlight, widget: string, required: false }
               - { label: "Introduction", name: intro, widget: text }
               - label: "Locations"
                 name: locations
                 widget: list
+                label_singular: "location"
                 summary: "{{fields.label}} — {{fields.title}}"
                 fields:
                   - { label: "Place (e.g. UAE)", name: label, widget: string }
                   - { label: "Title", name: title, widget: string }
                   - { label: "Text", name: text, widget: string, required: false }
+              - { label: "Small gold label", name: eyebrow, widget: string }
 
           - label: "Journal texts"
             name: journal
             widget: object
             collapsed: true
             fields:
-              - { label: "Small heading", name: eyebrow, widget: string }
-              - { label: "Title on homepage", name: home_title, widget: string }
-              - { label: "Journal page title", name: page_title, widget: string }
-              - { label: "Journal page title — gold italic ending", name: page_title_highlight, widget: string, required: false }
+              - { label: "Heading on homepage", name: home_title, widget: string }
+              - { label: "Journal page heading", name: page_title, widget: string }
+              - { label: "Journal page heading — gold italic ending", name: page_title_highlight, widget: string, required: false }
               - { label: "Journal page introduction", name: page_intro, widget: text }
-              - { label: "Newsletter title", name: newsletter_title, widget: string }
+              - { label: "Newsletter heading", name: newsletter_title, widget: string }
               - { label: "Newsletter text", name: newsletter_text, widget: text }
+              - { label: "Small gold label", name: eyebrow, widget: string }
 
           - label: "Contact section"
             name: contact
             widget: object
             collapsed: true
             fields:
-              - { label: "Small heading", name: eyebrow, widget: string }
-              - { label: "Title", name: title, widget: string }
-              - { label: "Title — gold italic ending", name: title_highlight, widget: string, required: false }
+              - { label: "Heading", name: title, widget: string }
+              - { label: "Heading — gold italic ending", name: title_highlight, widget: string, required: false }
               - { label: "Introduction", name: intro, widget: text }
-              - { label: "Form subject choices", name: subjects, widget: list, field: { label: "Subject", name: subject, widget: string } }
+              - { label: "Subject choices in the form", name: subjects, widget: list, field: { label: "Subject", name: subject, widget: string } }
               - { label: "Thank-you message after sending", name: thank_you, widget: string }
+              - { label: "Small gold label", name: eyebrow, widget: string }
 
+          - { label: "Logo letters (2 letters)", name: monogram, widget: string }
+          - { label: "Text under your name in the logo", name: logo_subtitle, widget: string }
+          - { label: "Thin top bar text", name: topbar, widget: string }
           - { label: "Footer text", name: footer_text, widget: string }
-
-  # ======================================================
-  # 2. COMPANIES
-  # ======================================================
-  - name: group
-    label: "Companies"
-    editor: { preview: false }
-    files:
-      - name: companies
-        label: "All Companies (drag to reorder)"
-        file: content/companies.json
-        fields:
-          - label: "Companies"
-            name: companies
+          - { label: "Browser tab title (Google)", name: seo_title, widget: string }
+          - { label: "Description shown on Google", name: seo_description, widget: text }
+          - label: "Industries (order on homepage)"
+            name: industries
             widget: list
             collapsed: true
-            summary: "{{fields.name}} · {{fields.industry}} · {{fields.status}}"
-            add_to_top: false
+            label_singular: "industry"
+            summary: "{{fields.numeral}} {{fields.name}}"
+            hint: "Changes the order of industries on the homepage. To add a brand-new industry, it also needs adding to the company form — ask your developer."
             fields:
-              - { label: "Company name", name: name, widget: string }
-              - label: "Page address"
-                name: slug
-                widget: string
-                hint: "Lowercase with dashes, e.g. sky-infinit. The page will be company.html?c=sky-infinit. Avoid changing it once published."
-                pattern: ['^[a-z0-9-]+$', "Use only lowercase letters, numbers and dashes"]
-              - label: "Industry"
-                name: industry
-                widget: select
-                options:
-                  - "Technology"
-                  - "E-commerce & Retail"
-                  - "Agriculture, Food & Beverages"
-                  - "Media & Production"
-                  - "Entertainment & Leisure"
-                  - "Travel & Tourism"
-                  - "Education"
-                  - "Textiles & Apparel"
-                  - "Energy"
-                  - "Real Estate & Construction"
-                  - "Logistics & Shipping"
-                  - "To Be Announced"
-              - { label: "Status", name: status, widget: select, options: ["Operating", "Launching", "Coming soon"] }
-              - { label: "One-line description", name: tagline, widget: string }
-              - { label: "Cover photo or logo", name: cover, widget: image, required: false }
-              - label: "Overview (main text)"
-                name: overview
-                widget: markdown
-                required: false
-                buttons: [bold, italic, link, heading-two, quote, bulleted-list, numbered-list]
-                editor_components: [image]
-              - label: "Vision"
-                name: vision
-                widget: markdown
-                required: false
-                buttons: [bold, italic, link, bulleted-list]
-                editor_components: []
-              - { label: "Market / region", name: market, widget: string, required: false }
-              - { label: "Base / headquarters", name: base, widget: string, required: false }
-              - { label: "Founded", name: founded, widget: string, required: false }
-              - { label: "Website (https://…)", name: website, widget: string, required: false }
-              - label: "Products & services"
-                name: offerings
-                widget: list
-                required: false
-                summary: "{{fields.title}}"
-                fields:
-                  - { label: "Title", name: title, widget: string }
-                  - { label: "Description", name: text, widget: text }
-
-  # ======================================================
-  # 3. JOURNAL ARTICLES
-  # ======================================================
-  - name: journal
-    label: "Journal Articles"
-    editor: { preview: false }
-    files:
-      - name: posts
-        label: "All Articles"
-        file: content/posts.json
-        fields:
-          - label: "Articles"
-            name: posts
-            widget: list
-            collapsed: true
-            add_to_top: true
-            summary: "{{fields.date}} · {{fields.title}}"
-            hint: "Articles are shown newest first, by date."
-            fields:
-              - { label: "Title", name: title, widget: string }
-              - label: "Page address"
-                name: slug
-                widget: string
-                hint: "Lowercase with dashes, e.g. my-new-article"
-                pattern: ['^[a-z0-9-]+$', "Use only lowercase letters, numbers and dashes"]
-              - { label: "Category", name: category, widget: string, hint: "e.g. Leadership, Entrepreneurship, Investing" }
-              - { label: "Date", name: date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
-              - { label: "Reading time", name: read_time, widget: string, required: false, hint: "e.g. 5 min read" }
-              - { label: "Short summary", name: excerpt, widget: text }
-              - { label: "Cover photo", name: cover, widget: image, required: false }
-              - { label: "Article text", name: body, widget: markdown }
+              - { label: "Industry name", name: name, widget: string }
+              - { label: "Numeral (e.g. xii.)", name: numeral, widget: string }

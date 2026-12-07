@@ -1,34 +1,34 @@
 {
-  "posts": [
-    {
-      "slug": "building-a-business-that-lasts",
-      "title": "Building a business that lasts a generation",
-      "category": "Leadership",
-      "date": "2026-11-18",
-      "read_time": "6 min read",
-      "excerpt": "What founding companies teaches about patience, people and profit.",
-      "cover": "",
-      "body": "When I started my first company, I measured success month by month. Revenue this month, new customers this month, cash in the bank this month. It took me years to understand that the businesses which endure are built on a very different clock — one measured in decades, not quarters.\n\nHere are the principles I return to whenever I'm tempted to trade long-term strength for short-term speed.\n\n## Reputation compounds faster than capital\n\nEvery honest deal, every promise kept to a supplier, every invoice paid on time adds to an account that never appears on a balance sheet. In my experience, that account pays the highest returns.\n\n> The best businesses are not the fastest-growing ones. They are the ones still standing when the fast ones have gone.\n\n## Hire for character, train for skill\n\nSkills can be taught in months. Integrity, curiosity and work ethic are far harder to instil.\n\n## Profit is a discipline, not an outcome\n\nGrowth that loses money is borrowed time. A few habits that have served me well:\n\n- Know your unit economics before you scale anything.\n- Keep at least six months of operating costs in reserve.\n- Review every major expense as if it were your first year.\n\n## Think like a steward\n\nUltimately I see myself less as an owner and more as a steward — responsible for the people, customers and communities the business touches."
-    },
-    {
-      "slug": "lessons-from-my-first-exit",
-      "title": "Five lessons from my first exit",
-      "category": "Entrepreneurship",
-      "date": "2026-10-02",
-      "read_time": "5 min read",
-      "excerpt": "Selling a company is as much about timing and trust as it is about valuation.",
-      "cover": "",
-      "body": "Selling a company is one of the most demanding moments in a founder's career — and one of the most instructive. These are the lessons worth knowing beforehand.\n\n## 1. Sell when you don't need to\n\nThe strongest negotiating position is the ability to walk away.\n\n## 2. Your books are your reputation\n\nDue diligence will examine every number. Clean, well-documented accounts build immediate confidence with a buyer.\n\n> A buyer is not purchasing your past. They are purchasing their belief in your future.\n\n## 3. Choose the buyer, not just the price\n\nThe highest offer is not always the best one.\n\n## 4. Take care of your people\n\nThe employees who built the company with you deserve clarity, honesty and, where possible, a share in the outcome.\n\n## 5. Plan for the day after\n\nKnow what you will build next — or at least what you want to learn — before you sign."
-    },
-    {
-      "slug": "how-i-evaluate-investments",
-      "title": "How I evaluate an early-stage investment",
-      "category": "Investing",
-      "date": "2026-08-21",
-      "read_time": "4 min read",
-      "excerpt": "The simple framework I use before backing a founder — and the questions I always ask.",
-      "cover": "",
-      "body": "Early-stage investing is less about spreadsheets and more about judgement. At this stage there is little data to analyse, so I rely on a short framework that keeps me honest and consistent.\n\n## The founder\n\nAbove all, I invest in people. I look for founders who understand their customers deeply, who learn quickly from mistakes, and who are candid about what they don't yet know.\n\n## The problem\n\nIs the problem real, painful and widespread?\n\n> I would rather back an exceptional founder with an average idea than the reverse.\n\n## The questions I always ask\n\n- Why are you the right person to build this?\n- What have your first customers taught you?\n- What would make this business fail?\n- How will you use this capital, and what will it prove?\n\n## Beyond the cheque\n\nCapital is only part of what an investor brings. I only invest where I believe my experience, network and time can genuinely help the founder succeed."
-    }
-  ]
+    "posts":  [
+                  {
+                      "title":  "Building a business that lasts a generation",
+                      "category":  "Leadership",
+                      "date":  "2026-11-18",
+                      "read_time":  "6 min read",
+                      "excerpt":  "What founding companies teaches about patience, people and profit.",
+                      "cover":  "",
+                      "body":  "When I started my first company, I measured success month by month. Revenue this month, new customers this month, cash in the bank this month. It took me years to understand that the businesses which endure are built on a very different clock — one measured in decades, not quarters.\n\nHere are the principles I return to whenever I\u0027m tempted to trade long-term strength for short-term speed.\n\n## Reputation compounds faster than capital\n\nEvery honest deal, every promise kept to a supplier, every invoice paid on time adds to an account that never appears on a balance sheet. In my experience, that account pays the highest returns.\n\n\u003e The best businesses are not the fastest-growing ones. They are the ones still standing when the fast ones have gone.\n\n## Hire for character, train for skill\n\nSkills can be taught in months. Integrity, curiosity and work ethic are far harder to instil.\n\n## Profit is a discipline, not an outcome\n\nGrowth that loses money is borrowed time. A few habits that have served me well:\n\n- Know your unit economics before you scale anything.\n- Keep at least six months of operating costs in reserve.\n- Review every major expense as if it were your first year.\n\n## Think like a steward\n\nUltimately I see myself less as an owner and more as a steward — responsible for the people, customers and communities the business touches.",
+                      "slug":  "building-a-business-that-lasts"
+                  },
+                  {
+                      "title":  "Five lessons from my first exit",
+                      "category":  "Entrepreneurship",
+                      "date":  "2026-10-02",
+                      "read_time":  "5 min read",
+                      "excerpt":  "Selling a company is as much about timing and trust as it is about valuation.",
+                      "cover":  "",
+                      "body":  "Selling a company is one of the most demanding moments in a founder\u0027s career — and one of the most instructive. These are the lessons worth knowing beforehand.\n\n## 1. Sell when you don\u0027t need to\n\nThe strongest negotiating position is the ability to walk away.\n\n## 2. Your books are your reputation\n\nDue diligence will examine every number. Clean, well-documented accounts build immediate confidence with a buyer.\n\n\u003e A buyer is not purchasing your past. They are purchasing their belief in your future.\n\n## 3. Choose the buyer, not just the price\n\nThe highest offer is not always the best one.\n\n## 4. Take care of your people\n\nThe employees who built the company with you deserve clarity, honesty and, where possible, a share in the outcome.\n\n## 5. Plan for the day after\n\nKnow what you will build next — or at least what you want to learn — before you sign.",
+                      "slug":  "lessons-from-my-first-exit"
+                  },
+                  {
+                      "title":  "How I evaluate an early-stage investment",
+                      "category":  "Investing",
+                      "date":  "2026-08-21",
+                      "read_time":  "4 min read",
+                      "excerpt":  "The simple framework I use before backing a founder — and the questions I always ask.",
+                      "cover":  "",
+                      "body":  "Early-stage investing is less about spreadsheets and more about judgement. At this stage there is little data to analyse, so I rely on a short framework that keeps me honest and consistent.\n\n## The founder\n\nAbove all, I invest in people. I look for founders who understand their customers deeply, who learn quickly from mistakes, and who are candid about what they don\u0027t yet know.\n\n## The problem\n\nIs the problem real, painful and widespread?\n\n\u003e I would rather back an exceptional founder with an average idea than the reverse.\n\n## The questions I always ask\n\n- Why are you the right person to build this?\n- What have your first customers taught you?\n- What would make this business fail?\n- How will you use this capital, and what will it prove?\n\n## Beyond the cheque\n\nCapital is only part of what an investor brings. I only invest where I believe my experience, network and time can genuinely help the founder succeed.",
+                      "slug":  "how-i-evaluate-investments"
+                  }
+              ]
 }
