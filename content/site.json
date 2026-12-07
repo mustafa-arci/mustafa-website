@@ -1,33 +1,56 @@
 {
-  "name": "Mustafa ARCI",
-  "monogram": "MA",
-  "logo_subtitle": "JUDIBAS GOC",
-  "topbar": "Chairman · JUDIBAS GOC Global · Abu Dhabi",
-  "seo_title": "Mustafa ARCI — Chairman, JUDIBAS GOC",
-  "seo_description": "Mustafa ARCI, Chairman of JUDIBAS GOC Global — a group of 27 companies across 11 industries, headquartered in Abu Dhabi.",
-  "email": "mustafa@judibas.com",
-  "phone": "+92 311-1922222",
-  "office": "Abu Dhabi, United Arab Emirates",
-  "socials": [
-    { "label": "LinkedIn", "url": "" },
-    { "label": "X", "url": "" },
-    { "label": "Instagram", "url": "" }
-  ],
-  "hero": {
-    "eyebrow": "Chairman · JUDIBAS GOC Global",
-    "title": "One group. Eleven industries.",
-    "title_highlight": "A single vision.",
-    "intro": "I'm **Mustafa ARCI**, Chairman of JUDIBAS GOC Global, headquartered in Abu Dhabi — a group of 27 companies spanning technology, commerce, media, food, energy, real estate, travel, logistics and education.",
-    "portrait": "/images/portrait.jpg",
-    "button_primary": "Arrange a Meeting",
-    "button_secondary": "Explore the Group"
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Let us",
+    "title_highlight": "talk business.",
+    "intro": "Open to partnerships, investment, media enquiries and opportunities across the JUDIBAS GOC group.",
+    "subjects": [
+      "Partnership",
+      "Investment",
+      "Careers",
+      "Media",
+      "Other"
+    ],
+    "thank_you": "Thank you — your message has been received. I shall be in touch shortly."
   },
-  "stats": [
-    { "value": 27, "prefix": "", "suffix": "", "label": "Companies" },
-    { "value": 11, "prefix": "", "suffix": "", "label": "Industries" },
-    { "value": 14, "prefix": "", "suffix": "", "label": "Active Ventures" },
-    { "value": 6, "prefix": "", "suffix": "", "label": "Global Sales Regions" }
+  "socials": [
+    {
+      "label": "LinkedIn",
+      "url": ""
+    },
+    {
+      "label": "X",
+      "url": ""
+    },
+    {
+      "label": "Instagram",
+      "url": ""
+    }
   ],
+  "approach": {
+    "eyebrow": "Our Approach",
+    "title": "How the group works",
+    "items": [
+      {
+        "title": "Specialist Companies",
+        "text": "Every business is its own company, with its own leadership, focused entirely on its customers and market."
+      },
+      {
+        "title": "Shared Strength",
+        "text": "HR and Finance are run centrally for every company, so teams can concentrate on growth instead of administration."
+      },
+      {
+        "title": "Built to Collaborate",
+        "text": "Sister companies supply, build for and train one another — from technology delivery to e-commerce and talent."
+      },
+      {
+        "title": "Reinvesting in Growth",
+        "text": "A share of every company's profit returns to the group to fund expansion and new ventures."
+      }
+    ]
+  },
+  "name": "M.B Mustafa ARCI",
+  "logo_subtitle": "JUDIBAS GOC",
   "about": {
     "eyebrow": "About",
     "title": "Building a group of",
@@ -35,55 +58,57 @@
     "body": "JUDIBAS GOC Global brings together specialist companies under one roof. Each company has its own leadership and its own market, while the group provides the shared strength behind them — central HR and Finance, capital for expansion, and a network of sister companies to partner with.\n\nOur technology hub, **Sky Infinit**, delivers projects sold by six regional companies around the world. **Wicoma** runs e-commerce for the group's retail brands. **Yubis** trains the talent our companies need. And our planned food, energy, real estate and logistics companies are designed to supply and support one another as they launch.",
     "signature": "Mustafa ARCI"
   },
-  "group": {
-    "eyebrow": "The Group",
-    "title": "27 companies across 11 industries",
-    "subtitle": "From operating businesses to the ventures we are launching next."
-  },
-  "industries": [
-    { "name": "Technology", "numeral": "i." },
-    { "name": "E-commerce & Retail", "numeral": "ii." },
-    { "name": "Agriculture, Food & Beverages", "numeral": "iii." },
-    { "name": "Media & Production", "numeral": "iv." },
-    { "name": "Entertainment & Leisure", "numeral": "v." },
-    { "name": "Travel & Tourism", "numeral": "vi." },
-    { "name": "Education", "numeral": "vii." },
-    { "name": "Textiles & Apparel", "numeral": "viii." },
-    { "name": "Energy", "numeral": "ix." },
-    { "name": "Real Estate & Construction", "numeral": "x." },
-    { "name": "Logistics & Shipping", "numeral": "xi." },
-    { "name": "To Be Announced", "numeral": "+" }
-  ],
-  "approach": {
-    "eyebrow": "Our Approach",
-    "title": "How the group works",
-    "items": [
-      { "title": "Specialist Companies", "text": "Every business is its own company, with its own leadership, focused entirely on its customers and market." },
-      { "title": "Shared Strength", "text": "HR and Finance are run centrally for every company, so teams can concentrate on growth instead of administration." },
-      { "title": "Built to Collaborate", "text": "Sister companies supply, build for and train one another — from technology delivery to e-commerce and talent." },
-      { "title": "Reinvesting in Growth", "text": "A share of every company's profit returns to the group to fund expansion and new ventures." }
-    ]
-  },
+  "phone": "+92 311-1922222",
   "statement": {
     "text": "Twenty-seven companies. Eleven industries. Offices from Abu Dhabi to Peru, Malaysia, Portugal, the United States and Dubai.",
     "caption_bold": "JUDIBAS GOC Global",
     "caption": "Headquartered in Abu Dhabi"
   },
+  "footer_text": "Mustafa ARCI · JUDIBAS GOC Global. All rights reserved.",
   "reach": {
     "eyebrow": "Global Reach",
     "title": "A presence",
     "title_highlight": "across continents.",
     "intro": "Our technology division sells through six regional companies, each with its own regional holding, while Sky Infinit delivers every project.",
     "locations": [
-      { "label": "UAE", "title": "Abu Dhabi — Group Headquarters", "text": "JUDIBAS GOC Global." },
-      { "label": "Peru", "title": "Sky Infinit — South America", "text": "The group's technology hub, with offices in Pakistan, Laos and beyond." },
-      { "label": "Malaysia", "title": "Suivillion — Asia", "text": "Technology sales across Asia." },
-      { "label": "Portugal", "title": "Cruxlo — Europe & UK", "text": "Technology sales across Europe and the United Kingdom." },
-      { "label": "USA", "title": "Corzella & Oxyein — North America & Worldwide", "text": "Regional and worldwide technology sales." },
-      { "label": "Dubai", "title": "Sincwell — Arabic-speaking countries", "text": "Technology sales across the Arab world." },
-      { "label": "Australia", "title": "Entervio — Oceania", "text": "Coming soon." }
+      {
+        "label": "UAE",
+        "title": "Abu Dhabi — Group Headquarters",
+        "text": "JUDIBAS GOC Global."
+      },
+      {
+        "label": "Peru",
+        "title": "Sky Infinit — South America",
+        "text": "The group's technology hub, with offices in Pakistan, Laos and beyond."
+      },
+      {
+        "label": "Malaysia",
+        "title": "Suivillion — Asia",
+        "text": "Technology sales across Asia."
+      },
+      {
+        "label": "Portugal",
+        "title": "Cruxlo — Europe & UK",
+        "text": "Technology sales across Europe and the United Kingdom."
+      },
+      {
+        "label": "USA",
+        "title": "Corzella & Oxyein — North America & Worldwide",
+        "text": "Regional and worldwide technology sales."
+      },
+      {
+        "label": "Dubai",
+        "title": "Sincwell — Arabic-speaking countries",
+        "text": "Technology sales across the Arab world."
+      },
+      {
+        "label": "Australia",
+        "title": "Entervio — Oceania",
+        "text": "Coming soon."
+      }
     ]
   },
+  "seo_title": "Mustafa ARCI — Chairman, JUDIBAS GOC",
   "journal": {
     "eyebrow": "The Journal",
     "home_title": "Thoughts on business & leadership",
@@ -93,13 +118,99 @@
     "newsletter_title": "Receive new essays by email",
     "newsletter_text": "An occasional letter on business and leadership. No spam — unsubscribe at any time."
   },
-  "contact": {
-    "eyebrow": "Contact",
-    "title": "Let us",
-    "title_highlight": "talk business.",
-    "intro": "Open to partnerships, investment, media enquiries and opportunities across the JUDIBAS GOC group.",
-    "subjects": ["Partnership", "Investment", "Careers", "Media", "Other"],
-    "thank_you": "Thank you — your message has been received. I shall be in touch shortly."
+  "seo_description": "Mustafa ARCI, Chairman of JUDIBAS GOC Global — a group of 27 companies across 11 industries, headquartered in Abu Dhabi.",
+  "monogram": "MA",
+  "hero": {
+    "eyebrow": "Chairman · JUDIBAS GOC Global",
+    "title": "One group. Eleven industries.",
+    "title_highlight": "A single vision.",
+    "intro": "I'm **Mustafa ARCI**, Chairman of JUDIBAS GOC Global, headquartered in Abu Dhabi — a group of 27 companies spanning technology, commerce, media, food, energy, real estate, travel, logistics and education.",
+    "portrait": "/images/portrait.jpg",
+    "button_primary": "Arrange a Meeting",
+    "button_secondary": "Explore the Group"
   },
-  "footer_text": "Mustafa ARCI · JUDIBAS GOC Global. All rights reserved."
+  "office": "Abu Dhabi, United Arab Emirates",
+  "industries": [
+    {
+      "name": "Technology",
+      "numeral": "i."
+    },
+    {
+      "name": "E-commerce & Retail",
+      "numeral": "ii."
+    },
+    {
+      "name": "Agriculture, Food & Beverages",
+      "numeral": "iii."
+    },
+    {
+      "name": "Media & Production",
+      "numeral": "iv."
+    },
+    {
+      "name": "Entertainment & Leisure",
+      "numeral": "v."
+    },
+    {
+      "name": "Travel & Tourism",
+      "numeral": "vi."
+    },
+    {
+      "name": "Education",
+      "numeral": "vii."
+    },
+    {
+      "name": "Textiles & Apparel",
+      "numeral": "viii."
+    },
+    {
+      "name": "Energy",
+      "numeral": "ix."
+    },
+    {
+      "name": "Real Estate & Construction",
+      "numeral": "x."
+    },
+    {
+      "name": "Logistics & Shipping",
+      "numeral": "xi."
+    },
+    {
+      "name": "To Be Announced",
+      "numeral": "+"
+    }
+  ],
+  "email": "mustafa@judibas.com",
+  "topbar": "Chairman · JUDIBAS GOC Global · Abu Dhabi",
+  "stats": [
+    {
+      "value": 27,
+      "prefix": "",
+      "suffix": "",
+      "label": "Companies"
+    },
+    {
+      "value": 11,
+      "prefix": "",
+      "suffix": "",
+      "label": "Industries"
+    },
+    {
+      "value": 14,
+      "prefix": "",
+      "suffix": "",
+      "label": "Active Ventures"
+    },
+    {
+      "value": 6,
+      "prefix": "",
+      "suffix": "",
+      "label": "Global Sales Regions"
+    }
+  ],
+  "group": {
+    "eyebrow": "The Group",
+    "title": "27 companies across 11 industries",
+    "subtitle": "From operating businesses to the ventures we are launching next."
+  }
 }
