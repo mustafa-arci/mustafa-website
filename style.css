@@ -727,3 +727,34 @@ h1, h2 { color: var(--text); }
 /* Light theme: keep gold text readable on ivory */
 :root[data-theme="light"] .stats strong,
 :root[data-theme="light"] .quote-mark { background: linear-gradient(100deg, #c8a96a, #ecd8a8, #c8a96a); -webkit-background-clip: text; background-clip: text; }
+
+/* ==========================================================
+   Sunset CTA bands — warm sunset colours slowly slide across
+   ========================================================== */
+.quote-band { position: relative; overflow: hidden; isolation: isolate; }
+.quote-band::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background: linear-gradient(110deg,
+    #0b0b0c 0%, #1e0f08 10%, #5a2410 22%, #a4461a 32%, #d27a36 40%,
+    #e8b46c 46%, #c96b4f 53%, #8e3a52 62%, #4a1f4a 74%, #1b1026 86%, #0b0b0c 100%);
+  background-size: 320% 100%;
+  animation: sunsetSlide 22s ease-in-out infinite alternate;
+}
+/* dark veil + soft setting-sun glow so the text stays crisp */
+.quote-band::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 45% 70% at 50% 115%, rgba(255, 196, 120, .28), transparent 70%),
+    linear-gradient(180deg, rgba(6, 6, 7, .55) 0%, rgba(6, 6, 7, .35) 45%, rgba(6, 6, 7, .7) 100%);
+  animation: sunGlow 22s ease-in-out infinite alternate;
+}
+@keyframes sunsetSlide {
+  from { background-position: 0% 50%; }
+  to   { background-position: 100% 50%; }
+}
+@keyframes sunGlow {
+  from { opacity: .85; }
+  to   { opacity: 1; }
+}
+.quote-band blockquote { text-shadow: 0 2px 24px rgba(0, 0, 0, .45); }
+.quote-band figcaption { color: rgba(244, 239, 230, .78); }
